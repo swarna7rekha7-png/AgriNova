@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#195c38">
+  <meta name="description" content="AgriNova — financial planning, agricultural market insights, government schemes, agricultural loans and crop insurance information.">
+  <title>AgriNova | Smart Agricultural Finance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- AUTHENTICATION -->
+
+  <main id="authScreen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-logo">🌱</div>
+      <h1>AgriNova</h1>
+      <p>Smarter decisions. Stronger harvests.</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-heading">
+        <span class="section-eyebrow">YOUR AGRICULTURAL FINANCE COMPANION</span>
+        <h2>Welcome to AgriNova</h2>
+        <p>Plan your finances and explore agricultural insights in one place.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="showLoginBtn" class="auth-tab active">Login</button>
+        <button type="button" id="showRegisterBtn" class="auth-tab">Create account</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <p id="loginMessage" class="status-message" aria-live="polite"></p>
+        <button type="submit" class="primary-button auth-submit">Login to AgriNova</button>
+      </form>
+
+      <form id="registerForm" hidden>
+        <div class="form-group">
+          <label for="registerName">Full name</label>
+          <input type="text" id="registerName" placeholder="Enter your name" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email address</label>
+          <input type="email" id="registerEmail" placeholder="Enter your email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Create password</label>
+          <input type="password" id="registerPassword" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+        </div>
+
+        <p id="registerMessage" class="status-message" aria-live="polite"></p>
+        <button type="submit" class="primary-button auth-submit">Create My Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>🌾</span>
+        <p>Built to support better agricultural financial decisions.</p>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- MAIN APPLICATION -->
+
+  <div id="appContainer" class="app-container" hidden>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+      <a href="#overview" class="sidebar-brand">
+        <span class="brand-logo">🌱</span>
+        <span>
+          <strong>AgriNova</strong>
+          <small>Smart Agriculture</small>
+        </span>
+      </a>
+
+      <div class="sidebar-profile">
+        <div id="profileAvatar" class="profile-avatar">F</div>
+        <div class="profile-details">
+          <strong id="profileName">Farmer</strong>
+          <small id="profileEmail"></small>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="active"><span>⌂</span> Overview</a>
+        <a href="#financial-planner"><span>₹</span> Financial Planner</a>
+        <a href="#seasonal-planner"><span>◷</span> Seasonal Forecast</a>
+        <a href="#market-explorer"><span>▤</span> Mandi Prices</a>
+        <a href="#market-comparison"><span>⇄</span> Market Comparison</a>
+        <a href="#financial-advisor"><span>✧</span> Financial Advisor</a>
+        <a href="#insurance-guide"><span>🛡</span> Crop Insurance</a>
+        <a href="#government-schemes"><span>🏛</span> Government Schemes</a>
+        <a href="#agricultural-loans"><span>🏦</span> Agricultural Loans</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <span>🌿</span>
+          <strong>Grow with confidence</strong>
+          <p>Make informed decisions with your agricultural data.</p>
+        </div>
+
+        <button id="logoutBtn" type="button" class="logout-button">↪ Logout</button>
+      </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <span class="section-eyebrow">AGRICULTURAL FINANCIAL INTELLIGENCE</span>
+          <h1>Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <span class="online-indicator"></span>
+          <span>Workspace</span>
+        </div>
+      </header>
+
+
+      <!-- OVERVIEW -->
+
+      <section id="overview" class="dashboard-section">
+        <div class="welcome-banner">
+          <div>
+            <span class="welcome-tag">WELCOME TO AGRINOVA</span>
+            <h2>Plan better. Grow stronger. 🌾</h2>
+            <p>Your agricultural financial overview, market information and seasonal planning tools.</p>
+            <a href="#financial-planner" class="banner-link">Create a financial plan →</a>
+          </div>
+          <div class="welcome-illustration">🌱</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">FINANCIAL OVERVIEW</span>
+            <h2>Your financial snapshot</h2>
+            <p>A summary of your latest saved financial plan.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card income-card">
+            <div class="stat-card-top"><span>Expected income</span><span class="stat-icon">↗</span></div>
+            <strong id="incomeStat">₹0</strong>
+            <small>Planned earnings</small>
+          </article>
+
+          <article class="stat-card expense-card">
+            <div class="stat-card-top"><span>Expected expenses</span><span class="stat-icon">↘</span></div>
+            <strong id="expenseStat">₹0</strong>
+            <small>Planned spending</small>
+          </article>
+
+          <article class="stat-card savings-card">
+            <div class="stat-card-top"><span>Available savings</span><span class="stat-icon">◈</span></div>
+            <strong id="savingsStat">₹0</strong>
+            <small>Available funds</small>
+          </article>
+
+          <article class="stat-card balance-card">
+            <div class="stat-card-top"><span>Projected balance</span><span class="stat-icon">✓</span></div>
+            <strong id="balanceStat">₹0</strong>
+            <small>Estimated balance</small>
+          </article>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">FINANCIAL ANALYSIS</span>
+              <h3>Income and expense overview</h3>
+              <p>Visual comparison of your latest financial plan.</p>
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="financeChart"></canvas></div>
+        </div>
+      </section>
+
+
+      <!-- FINANCIAL PLANNER -->
+
+      <section id="financial-planner" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">SMART FINANCIAL PLANNING</span>
+            <h2>Financial Planner</h2>
+            <p>Estimate your agricultural income, expenses and savings.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3>Create your financial plan</h3><p>Enter your estimated financial details below.</p></div>
+            <span class="panel-icon">₹</span>
+          </div>
+
+          <form id="planForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="crop">Crop / Business</label>
+                <input type="text" id="crop" placeholder="e.g. Groundnut" required>
+              </div>
+              <div class="form-group">
+                <label for="income">Expected income (₹)</label>
+                <input type="number" id="income" min="0" step="0.01" placeholder="Enter expected income" required>
+              </div>
+              <div class="form-group">
+                <label for="expenses">Expected expenses (₹)</label>
+                <input type="number" id="expenses" min="0" step="0.01" placeholder="Enter expected expenses" required>
+              </div>
+              <div class="form-group">
+                <label for="savings">Available savings (₹)</label>
+                <input type="number" id="savings" min="0" step="0.01" placeholder="Enter available savings" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-button">Calculate Financial Plan →</button>
+            </div>
+          </form>
+          <div id="planResult" class="result-panel" aria-live="polite"></div>
+        </div>
+      </section>
+
+
+      <!-- SEASONAL PLANNER -->
+
+      <section id="seasonal-planner" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">CASH FLOW PLANNING</span>
+            <h2>Seasonal Financial Forecast</h2>
+            <p>Estimate monthly income and expenses for your crop season.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3>Build your seasonal forecast</h3><p>Enter your starting balance and monthly estimates.</p></div>
+            <span class="panel-icon">📅</span>
+          </div>
+
+          <form id="seasonalForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="seasonalCrop">Crop / Business</label>
+                <input type="text" id="seasonalCrop" placeholder="e.g. Groundnut" required>
+              </div>
+              <div class="form-group">
+                <label for="startingBalance">Starting Balance (₹)</label>
+                <input type="number" id="startingBalance" min="0" step="0.01" value="0" required>
+              </div>
+            </div>
+
+            <div class="monthly-section">
+              <div class="monthly-heading">
+                <div><h3>Monthly Cash Flow</h3><p>Enter your expected income and expenses for each month.</p></div>
+                <button type="button" id="addMonthBtn" class="secondary-button">+ Add Month</button>
+              </div>
+              <div id="monthlyEntries"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="seasonalSubmitBtn" class="primary-button">Generate Seasonal Forecast →</button>
+            </div>
+          </form>
+
+          <div id="seasonalResult" class="result-panel" aria-live="polite"></div>
+
+          <div class="chart-panel seasonal-chart-panel">
+            <div class="panel-header">
+              <div><h3>Seasonal cash flow analysis</h3><p>Monthly income, expenses and projected balance.</p></div>
+            </div>
+            <div class="chart-container"><canvas id="seasonalChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MANDI PRICE EXPLORER -->
+
+      <section id="market-explorer" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">AGRICULTURAL MARKET INTELLIGENCE</span>
+            <h2>Mandi Price Explorer</h2>
+            <p>Explore available agricultural market price observations.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3>Search market prices</h3><p>Filter records by state, district, market and commodity.</p></div>
+            <span class="panel-icon">📊</span>
+          </div>
+
+          <div class="market-filters">
+            <div class="form-group">
+              <label for="marketStateFilter">State</label>
+              <select id="marketStateFilter"><option value="">All States</option></select>
+            </div>
+            <div class="form-group">
+              <label for="marketDistrictFilter">District</label>
+              <select id="marketDistrictFilter"><option value="">All Districts</option></select>
+            </div>
+            <div class="form-group">
+              <label for="marketNameFilter">Market</label>
+              <select id="marketNameFilter"><option value="">All Markets</option></select>
+            </div>
+            <div class="form-group">
+              <label for="marketCommodityFilter">Commodity</label>
+              <select id="marketCommodityFilter"><option value="">All Commodities</option></select>
+            </div>
+          </div>
+
+          <div class="form-actions market-actions">
+            <button id="loadMarketPricesBtn" type="button" class="primary-button">Search Market Prices →</button>
+            <button id="resetMarketFiltersBtn" type="button" class="secondary-button">Reset Filters</button>
+          </div>
+
+          <p id="marketDataStatus" class="status-message" aria-live="polite"></p>
+
+          <div class="market-summary">
+            <div><small>Matching records</small><strong id="marketRecordCount">0</strong></div>
+            <div><small>Latest arrival date</small><strong id="marketArrivalDate">—</strong></div>
+            <div><small>Data source</small><strong id="marketSource">—</strong></div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Commodity</th><th>State</th><th>District</th><th>Market</th>
+                  <th>Variety / Grade</th><th>Minimum</th><th>Maximum</th>
+                  <th>Modal Price</th><th>Arrival Date</th>
+                </tr>
+              </thead>
+              <tbody id="marketPricesTableBody">
+                <tr><td colspan="9" class="market-empty">Search to view available market records.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button id="marketPrevBtn" type="button" class="secondary-button" disabled>← Previous</button>
+            <span id="marketPageInfo">Page 1</span>
+            <button id="marketNextBtn" type="button" class="secondary-button" disabled>Next →</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MARKET COMPARISON -->
+
+      <section id="market-comparison" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">PRICE COMPARISON</span>
+            <h2>Compare Agricultural Markets</h2>
+            <p>Compare recorded prices across markets for a selected commodity.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div><h3>Market comparison tool</h3><p>Enter a commodity and state to compare available observations.</p></div>
+            <span class="panel-icon">⇄</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="comparisonCommodity">Commodity</label>
+              <input type="text" id="comparisonCommodity" placeholder="e.g. Groundnut">
+            </div>
+            <div class="form-group">
+              <label for="comparisonState">State</label>
+              <input type="text" id="comparisonState" placeholder="e.g. Andhra Pradesh">
+            </div>
+            <div class="form-group">
+              <label for="comparisonDistrict">District (optional)</label>
+              <input type="text" id="comparisonDistrict" placeholder="e.g. Kurnool">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="compareMarketBtn" type="button" class="primary-button">Compare Markets →</button>
+          </div>
+
+          <p id="comparisonStatus" class="status-message" aria-live="polite"></p>
+
+          <div class="comparison-stats">
+            <article class="comparison-stat"><small>Markets compared</small><strong id="comparisonMarketCount">0</strong></article>
+            <article class="comparison-stat"><small>Highest modal price</small><strong id="comparisonHighest">—</strong><span id="comparisonHighestMarket"></span></article>
+            <article class="comparison-stat"><small>Lowest modal price</small><strong id="comparisonLowest">—</strong><span id="comparisonLowestMarket"></span></article>
+            <article class="comparison-stat"><small>Price difference</small><strong id="comparisonDifference">—</strong></article>
+          </div>
+
+          <p id="comparisonQualityWarning" class="notice-text"></p>
+          <p id="comparisonDataNote" class="notice-text"></p>
+
+          <div class="chart-panel">
+            <div class="panel-header"><h3>Market price comparison chart</h3></div>
+            <div class="chart-container"><canvas id="comparisonChart"></canvas></div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th>Market</th><th>District</th><th>Commodity</th><th>Minimum</th><th>Maximum</th><th>Modal Price</th><th>Arrival Date</th></tr>
+              </thead>
+              <tbody id="comparisonTableBody">
+                <tr><td colspan="7" class="market-empty">Enter comparison details to view results.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FINANCIAL ADVISOR -->
+
+      <section id="financial-advisor" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">PERSONAL FINANCIAL INTELLIGENCE</span>
+            <h2>Financial Advisor</h2>
+            <p>Insights based on your saved financial plans and transactions.</p>
+          </div>
+        </div>
+
+        <div class="panel advisor-panel">
+          <div class="panel-header">
+            <div><h3>Your financial insights</h3><p>Review financial observations and suggested actions.</p></div>
+            <span class="panel-icon">✧</span>
+          </div>
+          <div id="advisorMessage" aria-live="polite"><p>Preparing your financial insights…</p></div>
+        </div>
+      </section>
+
+
+      <!-- CROP INSURANCE -->
+
+      <section id="insurance-guide" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">RISK PROTECTION AND GOVERNMENT SUPPORT</span>
+            <h2>Crop Insurance Explorer</h2>
+            <p>Explore available insurance notifications and local support information.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Crop Insurance Information</h3>
+              <p>Review government notification information, historical records and official support resources.</p>
+            </div>
+            <span class="panel-icon">🛡️</span>
+          </div>
+
+          <div class="insurance-intro">
+            <strong>Important information</strong>
+            <p>Historical records do not establish current eligibility. Always confirm active-season notifications and enrolment deadlines through official government sources.</p>
+          </div>
+          <!-- JavaScript adds the interactive insurance explorer here. -->
+        </div>
+      </section>
+
+
+      <!-- GOVERNMENT SCHEMES -->
+
+      <section id="government-schemes" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">GOVERNMENT SUPPORT PROGRAMMES</span>
+            <h2>Government Schemes</h2>
+            <p>Discover agricultural welfare programmes, financial assistance and government services.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Explore Farmer Schemes</h3>
+              <p>Access official scheme information and government application portals.</p>
+            </div>
+            <span class="panel-icon">🏛️</span>
+          </div>
+
+          <div class="resource-grid">
+            <article class="resource-card">
+              <span class="resource-icon">🌾</span>
+              <h3>PM-KISAN Samman Nidhi</h3>
+              <p>Explore farmer income-support information, registration services and beneficiary status.</p>
+              <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🛡️</span>
+              <h3>PM Fasal Bima Yojana</h3>
+              <p>Explore crop insurance information, notifications, enrolment details and claim services.</p>
+              <a href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">📋</span>
+              <h3>myScheme</h3>
+              <p>Discover government schemes and review eligibility criteria using the official scheme directory.</p>
+              <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">Explore Schemes ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🌱</span>
+              <h3>Soil Health Card</h3>
+              <p>Explore soil testing services and soil health information for agricultural land.</p>
+              <a href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🚜</span>
+              <h3>e-NAM</h3>
+              <p>Explore the national electronic agricultural market and participating market information.</p>
+              <a href="https://www.enam.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🏢</span>
+              <h3>AP Agriculture Department</h3>
+              <p>Find Andhra Pradesh agriculture department information and local farmer support services.</p>
+              <a href="https://kurnool.ap.gov.in/agriculture-department/" target="_blank" rel="noopener noreferrer">Visit Department ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- AGRICULTURAL LOANS -->
+
+      <section id="agricultural-loans" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">AGRICULTURAL CREDIT AND FINANCIAL SUPPORT</span>
+            <h2>Agricultural Loans</h2>
+            <p>Explore agricultural credit facilities, farmer loan services and official banking resources.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Explore Agricultural Credit</h3>
+              <p>Find information about agricultural loans and government-supported credit programmes.</p>
+            </div>
+            <span class="panel-icon">🏦</span>
+          </div>
+
+          <div class="resource-grid">
+            <article class="resource-card">
+              <span class="resource-icon">💳</span>
+              <h3>Kisan Credit Card (KCC)</h3>
+              <p>Learn about KCC facilities for eligible farmers, including access to agricultural credit through participating banks.</p>
+              <a href="https://www.pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">KCC Information ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🏛️</span>
+              <h3>Kisan Rin Portal</h3>
+              <p>Access the government portal associated with interest-subvention support for eligible short-term KCC loans.</p>
+              <a href="https://fasalrin.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">📄</span>
+              <h3>AP Loan Eligibility Card</h3>
+              <p>Access the Andhra Pradesh Loan Eligibility Card service for eligible agricultural cultivators.</p>
+              <a href="http://lecagri.ap.gov.in/LEC/?rvn=1" target="_blank" rel="noopener noreferrer">Visit AP LEC Service ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🏦</span>
+              <h3>NABARD</h3>
+              <p>Explore official information about agricultural and rural development finance and institutional support.</p>
+              <a href="https://www.nabard.org/" target="_blank" rel="noopener noreferrer">Visit NABARD ↗</a>
+            </article>
+
+            <article class="resource-card">
+              <span class="resource-icon">🌾</span>
+              <h3>AP Agriculture Department</h3>
+              <p>Find state-level agricultural services and local departmental information.</p>
+              <a href="https://kurnool.ap.gov.in/agriculture-department/" target="_blank" rel="noopener noreferrer">Visit Department ↗</a>
+            </article>
+          </div>
+
+          <div class="loan-disclaimer">
+            <strong>Important financial information</strong>
+            <p>AgriNova provides links to official information portals. Loan eligibility, approval, interest rates, collateral requirements and repayment terms depend on the relevant bank and applicable government guidelines. Verify all terms directly with the lending institution before applying.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer class="app-footer">
+        <div>
+          <strong>🌱 AgriNova</strong>
+          <p>Smarter financial decisions for agricultural communities.</p>
+        </div>
+        <small>Information and forecasts are estimates. Verify market and government information with the relevant official sources.</small>
+      </footer>
+
+    </main>
+  </div>
+
+</body>
+</html>
