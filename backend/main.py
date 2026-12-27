@@ -33,8 +33,12 @@ app = FastAPI(
 )
 
 FRONTEND_ORIGINS = [
-    "http://localhost:5500",
-    "http://127.0.0.1:5500"
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "http://localhost:5500,http://127.0.0.1:5500"
+    ).split(",")
+    if origin.strip()
 ]
 
 app.add_middleware(
@@ -46,7 +50,13 @@ app.add_middleware(
 )
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "agrinova.db"
+DB_PATH = Path(
+    os.getenv(
+        "AGRINOVA_DB_PATH",
+        str(BASE_DIR / "agrinova.db")
+    )
+)
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 MANDI_CSV_PATH = BASE_DIR / "data" / "mandi_prices.csv"
 
 SESSION_COOKIE = "agrinova_session"
